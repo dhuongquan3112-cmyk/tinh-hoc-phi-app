@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Tính học phí</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Học phí"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--tx:#1b2430;--mu:#66727f;--bd:#d9dfe6;--ac:#0f766e;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11161b;--card:#1a2129;--tx:#e8edf2;--mu:#98a4b0;--bd:#2b3540;--ac:#2dd4bf;--on:#052b27;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11161b;--card:#1a2129;--tx:#e8edf2;--mu:#98a4b0;--bd:#2b3540;--ac:#2dd4bf;--on:#052b27;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0 4px}h2{font-size:1.05rem;margin:0 0 12px}
+.mu{color:var(--mu);font-size:.9rem;margin:4px 0 10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.w{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--mu)}
+input,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+button{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+button[aria-pressed="true"],.pri{background:var(--ac);color:var(--on);border-color:var(--ac)}
+button:disabled{opacity:.5}
+.seg,.chips,.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.seg button{flex:1}.bar button{flex:1;min-width:140px}
+#cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+#cal b{text-align:center;font-size:.8rem;color:var(--mu)}
+#cal button{aspect-ratio:1;min-height:0;padding:0;font-size:1rem}
+#fb img{max-width:100%;border:1px solid var(--bd);border-radius:8px;margin-top:10px}
+#bill{background:#fff;color:#1b2430;border:1px solid #d9dfe6;border-radius:10px;padding:20px;margin-bottom:12px}
+#bill .bt{font-size:1.25rem;font-weight:700;text-align:center;color:#0f766e}
+#bill .bs{text-align:center;color:#66727f;margin-bottom:12px}
+#bill .r,#bill .t{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed #d9dfe6}
+#bill .bl{font-weight:600;margin:14px 0 6px}
+#bill .dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+#bill .dg span{background:#e6f4f2;border-radius:6px;padding:4px 6px;text-align:center;font-size:.85rem}
+#bill .tt{margin-top:12px}
+#bill .f{font-weight:700;font-size:1.1rem;color:#0f766e;border-bottom:0;padding-top:10px}
+#bill .nt{margin-top:10px;font-size:.9rem;white-space:pre-wrap}
+#bill .ft{margin-top:12px;font-size:.75rem;color:#66727f;text-align:right}
+button,input,select,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .08s,filter .08s}
+button:active{transform:scale(.93);filter:brightness(.9)}
+#cal .mh{grid-column:1/-1;font-weight:600;margin-top:8px}
+#cal button.x{opacity:.25}
+</style></head>
+<body><main>
+<h1>Tính học phí</h1>
+<p class="mu">Điền thông tin, đánh dấu buổi học, rồi xuất ảnh hoặc PDF gửi phụ huynh.</p>
+<section class="card"><h2>Danh sách học sinh</h2><div class="g"><select id="kid" aria-label="Chọn học sinh"></select><div class="bar"><button id="kAdd" class="pri">+ Thêm học sinh</button><button id="kDel">Xóa em này</button></div></div></section>
+<section class="card"><h2>1. Thông tin</h2><div class="g">
+<label>Học sinh<input id="student" placeholder="Nguyễn Văn A"></label>
+<label>Môn / lớp<input id="subject" placeholder="Toán 8"></label>
+<label>Giáo viên<input id="teacher"></label>
+<label>Từ ngày<input id="from" type="date"></label>
+<label>Đến ngày<input id="to" type="date"></label>
+<label>Học phí mỗi buổi (đ)<input id="rate" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+<label>Giảm trừ (đ)<input id="discount" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+<label>Đã đóng trước (đ)<input id="paid" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+<label class="w">Ghi chú (số tài khoản, lời nhắn…)<input id="note"></label>
+</div></section>
+<section class="card"><h2>2. Đánh dấu buổi học</h2>
+<div class="seg"><button id="mAuto">Tự động</button><button id="mMan">Thủ công</button></div>
+<div id="auto"><p class="mu">Chọn các thứ có lịch học, ứng dụng sẽ tự đánh dấu trong khoảng ngày đã chọn:</p><div id="wd" class="chips"></div></div>
+<p class="mu" id="hint"></p>
+<div id="cal"></div>
+<p><b id="cnt"></b></p></section>
+<section class="card"><h2>3. Phiếu gửi phụ huynh</h2>
+<div id="bill"></div>
+<div class="bar"><button class="pri" id="png">Tải ảnh PNG</button><button id="pdf">Tải file PDF</button></div>
+<p class="mu">Trên điện thoại, nút sẽ mở bảng chia sẻ để gửi thẳng qua Zalo, Messenger hoặc lưu vào máy.</p><div id="fb" class="mu"></div></section>
+<section class="card"><h2>4. Đồng bộ giữa các thiết bị</h2>
+<div id="sOff"><p class="mu">Tạo mã trên thiết bị này, rồi nhập cùng mã đó trên điện thoại hoặc máy tính khác để dùng chung dữ liệu. Ai có mã đều xem và sửa được, nên hãy giữ kín.</p>
+<div class="bar"><button class="pri" id="sNew">Tạo mã đồng bộ</button></div>
+<div class="g"><input id="sIn" placeholder="Nhập mã đã có (XXXX-XXXX-…)" autocomplete="off"><button id="sJoin">Kết nối</button></div></div>
+<div id="sOn" hidden><p>Mã đồng bộ: <b id="sCode"></b></p><div class="bar"><button id="sCopy">Chép mã</button><button id="sNow">Đồng bộ ngay</button><button id="sOut">Ngắt kết nối</button></div></div>
+<p class="mu" id="sSt"></p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+const WD=['CN','T2','T3','T4','T5','T6','T7'],ORD=[1,2,3,4,5,6,0],K='hocphi-v1';
+const F=['student','subject','teacher','from','to','rate','discount','paid','note'];
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const dmy=k=>k.slice(8)+'/'+k.slice(5,7)+'/'+k.slice(0,4);
+const addM=k=>{const[y,m,d]=k.split('-').map(Number);return iso(new Date(y,m,Math.min(d,new Date(y,m+1,0).getDate())))};
+const mig=l=>l.forEach(e=>{const f=e.f||(e.f={});if(f.month&&!f.from){const[y,m]=f.month.split('-').map(Number);f.from=iso(new Date(y,m-1,1));f.to=iso(new Date(y,m,0))}delete f.month});
+let S={mode:'auto',wd:[2,4],days:[],f:{}},dl=null;
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+S.f=S.f||{};
+const uid=()=>'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+S.list=S.list||[];
+if(!S.list.length){S.cur=uid();S.list=[{id:S.cur,mode:S.mode,wd:S.wd,days:S.days,f:S.f}]}
+if(!S.list.some(x=>x.id===S.cur))S.cur=S.list[0].id;
+mig(S.list);
+{const e=S.list.find(x=>x.id===S.cur);S.mode=e.mode;S.wd=e.wd;S.days=e.days;S.f=e.f}
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+const libs={},lib=u=>libs[u]||(libs[u]=new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{delete libs[u];no()};document.head.append(e)}));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>new Intl.NumberFormat('vi-VN').format(Math.round(n))+' đ';
+const row=(a,b)=>b?`<div class="r"><span>${a}</span><b>${esc(b)}</b></div>`:'';
+const line=(a,b,c)=>`<div class="t ${c||''}"><span>${a}</span><b>${b}</b></div>`;
+function rng(){const a=$('from').value,b=$('to').value,r=[];if(!a||!b||a>b)return r;const[y,m,d]=a.split('-').map(Number);for(let i=0;i<190;i++){const k=iso(new Date(y,m-1,d+i));if(k>b)break;r.push(k)}return r}
+function auto(){const r=rng(),set=new Set(r);S.days=S.days.filter(k=>!set.has(k));r.forEach(k=>{const[y,m,d]=k.split('-').map(Number);if(S.wd.includes(new Date(y,m-1,d).getDay()))S.days.push(k)})}
+function update(re){
+ F.forEach(k=>S.f[k]=MF.includes(k)?$(k).value.replace(/\D/g,''):$(k).value);
+ Object.assign(S.list.find(x=>x.id===S.cur),{mode:S.mode,wd:S.wd,days:S.days,f:S.f});
+ $('kid').innerHTML=S.list.map(x=>`<option value="${x.id}"${x.id===S.cur?' selected':''}>${esc(x.f.student||'Chưa đặt tên')}</option>`).join('');
+ if(!$('from').value||!$('to').value){const n=new Date(),y=n.getFullYear(),m=n.getMonth();$('from').value=S.f.from=iso(new Date(y,m,1));$('to').value=S.f.to=iso(new Date(y,m+1,0));re=true}
+ if(re&&S.mode==='auto')auto();
+ const r=rng(),inR=new Set(r),mine=S.days.filter(k=>inR.has(k)).sort(),n=mine.length,fa=$('from').value,fb=$('to').value;
+ $('mAuto').setAttribute('aria-pressed',S.mode==='auto');$('mMan').setAttribute('aria-pressed',S.mode==='man');
+ $('auto').hidden=S.mode!=='auto';
+ $('hint').textContent=S.mode==='auto'?'Chạm vào một ngày để thêm hoặc bỏ riêng buổi đó (ví dụ nghỉ lễ, học bù).':'Chạm vào các ngày đã học để đánh dấu.';
+ $('wd').innerHTML=ORD.map(d=>`<button data-w="${d}" aria-pressed="${S.wd.includes(d)}">${WD[d]}</button>`).join('');
+ let h='';
+ [...new Set(r.map(k=>k.slice(0,7)))].forEach(p=>{const[y,m]=p.split('-').map(Number),nd=new Date(y,m,0).getDate();
+  h+=`<div class="mh">Tháng ${m}/${y}</div>`+ORD.map(d=>`<b>${WD[d]}</b>`).join('')+'<i></i>'.repeat(ORD.indexOf(new Date(y,m-1,1).getDay()));
+  for(let d=1;d<=nd;d++){const k=p+'-'+pad(d);h+=inR.has(k)?`<button data-d="${k}" aria-pressed="${S.days.includes(k)}">${d}</button>`:`<button class="x" disabled>${d}</button>`}});
+ if(!r.length)h='<p class="mu" style="grid-column:1/-1">Ngày kết thúc phải sau hoặc bằng ngày bắt đầu.</p>';
+ else if(r.length>=190)h+='<p class="mu" style="grid-column:1/-1">Chỉ hiển thị tối đa 190 ngày.</p>';
+ $('cal').innerHTML=h;$('cnt').textContent=`Tổng cộng: ${n} buổi, từ ${dmy(fa)} đến ${dmy(fb)}`;
+ const f=S.f,rate=+f.rate||0,dis=+f.discount||0,paid=+f.paid||0,due=n*rate-dis-paid,t=new Date();
+ $('bill').innerHTML=`<div class="bt">PHIẾU HỌC PHÍ</div><div class="bs">Từ ${dmy(fa)} đến ${dmy(fb)}</div>`
+ +row('Học sinh',f.student)+row('Môn / lớp',f.subject)+row('Giáo viên',f.teacher)
+ +`<div class="bl">Các buổi học (${n} buổi)</div><div class="dg">`
+ +(mine.map(k=>{const[y,m,d]=k.split('-').map(Number);return `<span>${WD[new Date(y,m-1,d).getDay()]}, ${pad(d)}/${pad(m)}</span>`}).join('')||'<em>Chưa chọn buổi nào</em>')
+ +`</div><div class="tt">`+line(`Học phí: ${n} buổi × ${money(rate)}`,money(n*rate))
+ +(dis?line('Giảm trừ','− '+money(dis)):'')+(paid?line('Đã đóng trước','− '+money(paid)):'')
+ +line(due<0?'Đóng thừa':'Còn phải đóng',money(Math.abs(due)),'f')+`</div>`
+ +(f.note?`<div class="nt">${esc(f.note)}</div>`:'')
+ +`<div class="ft">Lập ngày ${pad(t.getDate())}/${pad(t.getMonth()+1)}/${t.getFullYear()}</div>`;
+ try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const MF=['rate','discount','paid'];
+const fmtN=v=>String(v).replace(/\D/g,'').slice(0,12).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const setv=k=>{$(k).value=MF.includes(k)?fmtN(S.f[k]||''):(S.f[k]||'')};
+function fmtIn(el){const d=el.value.slice(0,el.selectionStart).replace(/\D/g,'').length;el.value=fmtN(el.value);let i=0,c=0;while(i<el.value.length&&c<d){if(/\d/.test(el.value[i]))c++;i++}try{el.setSelectionRange(i,i)}catch(e){}}
+F.forEach(k=>{setv(k);$(k).oninput=()=>{if(MF.includes(k))fmtIn($(k));if(k==='from'&&$('from').value)$('to').value=addM($('from').value);edit(k==='from'||k==='to')};if(k==='from'||k==='to')$(k).onchange=$(k).oninput});
+$('mAuto').onclick=()=>{S.mode='auto';edit(true)};
+$('mMan').onclick=()=>{S.mode='man';edit()};
+$('wd').onclick=e=>{const b=e.target.closest('button');if(!b)return;const w=+b.dataset.w,i=S.wd.indexOf(w);i<0?S.wd.push(w):S.wd.splice(i,1);buzz();edit(true)};
+$('cal').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.d,i=S.days.indexOf(k);i<0?S.days.push(k):S.days.splice(i,1);buzz();edit()};
+const slug=()=>(S.f.student||'hoc-phi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').replace(/[^a-zA-Z0-9]+/g,'-').toLowerCase()+'-'+(S.f.from||'');
+async function go(kind){
+ const b=$(kind);b.disabled=true;$('fb').textContent='Đang tạo file…';
+ try{
+  await lib('lib/html2canvas.min.js');if(kind==='pdf')await lib('lib/jspdf.umd.min.js');const c=await html2canvas($('bill'),{scale:2,backgroundColor:'#ffffff'});let blob;
+  if(kind==='png')blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  else{const w=190,h=c.height*w/c.width,pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+   pdf.addImage(c.toDataURL('image/jpeg',.95),'JPEG',10,10,h>277?w*277/h:w,Math.min(h,277));blob=pdf.output('blob')}
+  $('fb').textContent='';const name=slug()+'.'+kind,file=new File([blob],name,{type:blob.type});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){if(!e||e.name!=='AbortError')throw e}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+ }catch(e){$('fb').textContent='Chưa xuất được file. Hãy thử lại.'}
+ b.disabled=false}
+$('png').onclick=()=>go('png');$('pdf').onclick=()=>go('pdf');
+update(!S.days.length);
+const SK='hocphi-sync',AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let sc=null,tm;
+try{sc=localStorage.getItem(SK)}catch(e){}
+const st=t=>{$('sSt').textContent=t};
+const edit=re=>{S.t=Date.now();update(re);clearTimeout(tm);tm=setTimeout(()=>sync(),1500)};
+const norm=c=>c.replace(/[^A-Za-z0-9]/g,'').toUpperCase(),fmt=c=>c.replace(/(.{4})(?=.)/g,'$1-');
+const sid=async c=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(norm(c))))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function view(){$('sOff').hidden=!!sc;$('sOn').hidden=!sc;$('sCode').textContent=sc||''}
+function adopt(d,t){S.list=d.list||[{id:uid(),mode:d.mode,wd:d.wd,days:d.days,f:d.f}];mig(S.list);S.t=t;if(!S.list.some(x=>x.id===S.cur))S.cur=S.list[0].id;pick(S.cur)}
+async function sync(join){
+ if(!sc)return;st('Đang đồng bộ…');
+ try{const u='/api/sync?id='+await sid(sc),r=await fetch(u,{cache:'no-store'});if(!r.ok)throw 0;
+  const j=await r.json(),lt=S.t||0;
+  if(j.data&&(join||j.t>lt))adopt(j.data,j.t);
+  else if(lt>(j.t||0)){const p=await fetch(u,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:lt,data:{list:S.list}})});if(!p.ok&&p.status!==409)throw 0}
+  st('Đã đồng bộ lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}))
+ }catch(e){st('Chưa đồng bộ được (mất mạng hoặc máy chủ chưa cài kho dữ liệu). Dữ liệu vẫn lưu trên máy này.')}}
+function link(c){sc=c;try{localStorage.setItem(SK,c)}catch(e){}view()}
+$('sNew').onclick=()=>{link(fmt([...crypto.getRandomValues(new Uint8Array(20))].map(x=>AL[x%32]).join('')));S.t=Date.now();sync()};
+$('sJoin').onclick=()=>{const c=norm($('sIn').value);if(c.length<20){st('Mã chưa đủ dài, hãy kiểm tra lại.');return}link(fmt(c));sync(true)};
+$('sCopy').onclick=async()=>{try{await navigator.clipboard.writeText(sc);st('Đã chép mã.')}catch(e){st('Hãy tự chép mã hiển thị ở trên.')}};
+$('sNow').onclick=()=>sync();
+$('sOut').onclick=()=>{try{localStorage.removeItem(SK)}catch(e){}sc=null;view();st('Đã ngắt kết nối. Dữ liệu vẫn còn trên máy này.')};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+function pick(id,mark){const e=S.list.find(x=>x.id===id);S.cur=id;S.mode=e.mode;S.wd=e.wd;S.days=e.days;S.f=e.f;F.forEach(k=>setv(k));mark?edit(!S.days.length):update()}
+$('kid').onchange=()=>pick($('kid').value);
+$('kAdd').onclick=()=>{const e={id:uid(),mode:'auto',wd:[2,4],days:[],f:{from:S.f.from,to:S.f.to,teacher:S.f.teacher}};S.list.push(e);pick(e.id,true)};
+$('kDel').onclick=()=>{if(!confirm('Xóa học sinh này khỏi danh sách?'))return;S.list=S.list.filter(x=>x.id!==S.cur);if(!S.list.length)S.list.push({id:uid(),mode:'auto',wd:[2,4],days:[],f:{from:S.f.from,to:S.f.to}});pick(S.list[0].id,true)};
+view();
+sync();
+setTimeout(()=>{lib('lib/html2canvas.min.js').catch(()=>{});lib('lib/jspdf.umd.min.js').catch(()=>{})},3000);
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>

@@ -1,0 +1,50 @@
+HỌC PHÍ - ỨNG DỤNG TÍNH BUỔI HỌC VÀ HỌC PHÍ
+============================================
+Gói này có đủ mọi thứ:
+- index.html : giao diện chính (danh sách học sinh, chọn khoảng ngày, phiếu học phí, xuất PNG/PDF, đồng bộ)
+- manifest.webmanifest, sw.js, icons/ : để cài thành app, mở nhanh, chạy được khi mất mạng
+- lib/ : thư viện xuất ảnh và PDF (đã kèm sẵn, không cần mạng)
+- api/sync.js : phần máy chủ cho đồng bộ giữa các thiết bị
+- vercel.json : cấu hình nhỏ cho Vercel
+
+1) ĐƯA LÊN GITHUB
+- Giải nén tệp zip. Mở thư mục vừa giải nén, chọn TẤT CẢ tệp và thư mục bên trong
+  (index.html, sw.js, manifest.webmanifest, vercel.json, api, icons, lib, HUONG-DAN.txt).
+  Không kéo cả thư mục cha vào.
+- Trên github.com: bấm + > New repository > đặt tên hoc-phi-app > Create repository.
+- Bấm "uploading an existing file", kéo thả các tệp vào, kéo xuống cuối, bấm Commit changes.
+- Kiểm tra: index.html nằm ngay ngoài cùng của kho.
+- Nếu kho của bạn đã có sẵn (dạng hoc-phi-app/hoc-phi-app): vào đúng thư mục chứa index.html,
+  bấm Add file > Upload files, kéo các tệp mới vào để đè lên tệp cũ, rồi Commit changes.
+
+2) ĐƯA LÊN VERCEL
+- vercel.com > đăng nhập bằng GitHub > Add New > Project > Import kho hoc-phi-app.
+- Framework Preset: Other. Các ô còn lại để nguyên. Bấm Deploy.
+- Nếu kho của bạn dạng lồng nhau: Settings > General > Root Directory = hoc-phi-app/hoc-phi-app > Save,
+  rồi Deployments > dấu ... > Redeploy.
+- Nếu trang đòi đăng nhập Vercel khi mở: Settings > Deployment Protection > tắt Vercel Authentication.
+- Lưu ý: gói miễn phí Hobby của Vercel dành cho dùng cá nhân, phi thương mại.
+  Nếu dùng để thu học phí có thu tiền, hãy xem điều khoản Vercel hoặc dùng gói trả phí.
+
+3) CÀI THÀNH APP (mở toàn màn hình, không còn thanh địa chỉ)
+- iPhone: mở địa chỉ bằng Safari > nút Chia sẻ > Thêm vào Màn hình chính > Thêm.
+- Android: mở bằng Chrome > dấu ⋮ > Cài đặt ứng dụng.
+- Máy tính: mở bằng Chrome hoặc Edge > bấm biểu tượng cài đặt ở cuối thanh địa chỉ.
+- Luôn mở app bằng biểu tượng trên màn hình chính, không mở lại từ trình duyệt.
+
+4) CÁCH DÙNG
+- Danh sách học sinh: chọn, thêm hoặc xóa học sinh ở đầu trang.
+- Nhập thông tin; ô tiền tự hiện dấu chấm (125.000).
+- Chọn Từ ngày và Đến ngày (ví dụ 16/11 đến 16/12). Ngày kết thúc tự đặt sau 1 tháng, sửa được.
+- Đánh dấu buổi học: Tự động (chọn thứ trong tuần) hoặc Thủ công (chạm từng ngày). Cả hai đều chạy được qua nhiều tháng.
+- Bấm Tải ảnh PNG hoặc Tải file PDF. Trên điện thoại sẽ mở bảng chia sẻ để gửi qua Zalo, Messenger.
+
+5) BẬT ĐỒNG BỘ GIỮA CÁC THIẾT BỊ (không bắt buộc)
+- Trong dự án Vercel: tab Storage > Upstash > Redis > gói Free > kết nối với dự án.
+- Vào Deployments > dấu ... > Redeploy (bắt buộc, để dự án nhận kết nối mới).
+- Trong app: mục Đồng bộ > Tạo mã đồng bộ > chép mã. Trên máy khác: dán mã > Kết nối.
+- Mã giống như mật khẩu: ai có mã đều xem và sửa được dữ liệu, hãy giữ kín.
+
+6) CẬP NHẬT APP SAU NÀY
+- Upload tệp mới lên GitHub như bước 1 (đè tệp cùng tên). Vercel tự cập nhật sau khoảng 1 phút.
+- Trên điện thoại, mở app hai lần để thấy bản mới.
